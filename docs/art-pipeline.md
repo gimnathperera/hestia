@@ -78,4 +78,4 @@ These live in both `frame.py` (`SPEC`) and `process.py` (`SCULPT`, `FRAMES`). Ch
 
 ## The gallery
 
-`node art/scripts/gallery.mjs` photographs the running dev server for the README into `docs/screens`. Add `stills` or `moving` to retake only one kind. It uses the sample book on a fixed day, so only a change in the app changes the pictures. Look at every picture before committing it.
+`node art/scripts/gallery.mjs` photographs the running dev server for the README into `docs/screens`. Add `stills` or `moving` to retake only one kind. `article` makes the GIFs and cover in `docs/article` instead, through `gif.py`. It uses the sample book on a fixed day, so only a change in the app changes the pictures. Look at every picture before committing it.
