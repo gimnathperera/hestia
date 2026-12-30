@@ -1,0 +1,9 @@
+node_modules
+dist
+art/out
+.DS_Store
+art/.venv
+test-results
+playwright-report
+.netlify
+.env*

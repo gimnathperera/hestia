@@ -1,0 +1,96 @@
+{
+  "id": "/",
+  "name": "Hestia",
+  "short_name": "Hestia",
+  "description": "A book of rituals, and a window lit by the promises you keep.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#080506",
+  "theme_color": "#080506",
+  "categories": [
+    "lifestyle",
+    "health",
+    "productivity"
+  ],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/monochrome-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "launch_handler": {
+    "client_mode": "focus-existing"
+  },
+  "shortcuts": [
+    {
+      "name": "Today",
+      "url": "/#/today"
+    },
+    {
+      "name": "Calendar",
+      "url": "/#/calendar"
+    },
+    {
+      "name": "History",
+      "url": "/#/history"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/icons/shot-narrow-today.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Today's vows, with the rose window lit by those kept"
+    },
+    {
+      "src": "/icons/shot-narrow-calendar.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "The month, with a gem for each day"
+    },
+    {
+      "src": "/icons/shot-narrow-rituals.jpg",
+      "sizes": "780x1688",
+      "type": "image/jpeg",
+      "form_factor": "narrow",
+      "label": "Your rituals, in black marble and gold"
+    },
+    {
+      "src": "/icons/shot-wide-today.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Today's vows beside the rose window"
+    }
+  ]
+}

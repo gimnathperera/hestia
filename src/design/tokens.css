@@ -1,0 +1,163 @@
+/* What every court shares. */
+:root {
+  color-scheme: dark;
+  --danger: #ffaba0;
+  /* type */
+  --title: 'Cormorant', Georgia, serif;
+  --text: 'Alegreya Sans', system-ui, sans-serif;
+  --gothic: 'Grenze Gotisch', 'Cormorant', serif;
+  --f13: 0.8125rem;
+  --f15: 0.9375rem;
+  --f17: 1.0625rem;
+  --f21: 1.3125rem;
+  --f27: 1.6875rem;
+  --f36: 2.25rem;
+  --f52: 3.25rem;
+  /* motion: heavy metal eases slowly, light is quick */
+  --t-press: 90ms;
+  --t-small: 180ms;
+  --t-reveal: 420ms;
+  --t-page: 600ms;
+  --metal: cubic-bezier(0.22, 0.8, 0.24, 1);
+  --light: cubic-bezier(0.1, 0.9, 0.3, 1);
+  --stamp: cubic-bezier(0.3, 1.5, 0.5, 1);
+  /* layout */
+  --bar: 76px;
+  --rail-w: 104px;
+}
+:root[data-motion='still'] {
+  --t-press: 0ms;
+  --t-small: 0ms;
+  --t-reveal: 0ms;
+  --t-page: 0ms;
+}
+
+/*
+ * One block for each court; any element may carry data-court, as the cards in Settings do.
+ * Names without a # are bare channels, for rgb(var(--x) / 0.5).
+ */
+:root, [data-court='crimson'] {
+  /* surfaces, and cloth from lit to deep */
+  --abyss: #080506;
+  --shade: 8 5 6;
+  --velvet: #1a0c10;
+  --raised: #2a1218;
+  --cloth-1: #3a171e;
+  --cloth-2: #2b1217;
+  --cloth-3: #1c0c10;
+  --cloth-4: #14080b;
+  --cloth-5: #0b0506;
+  --onyx-1: #4a2a26;
+  --onyx-2: #22100f;
+  /* metal, and gold leaf on letters */
+  --gold-shadow: #5e3b1e;
+  --gold-dim: #94693f;
+  --gold: #c9995a;
+  --gold-light: #f6dca4;
+  --gild: 201 153 90;
+  --shine: 246 220 164;
+  --hair: rgb(201 153 90 / 0.28);
+  --leaf-1: #fff3cf;
+  --leaf-2: #e9b56b;
+  /* glass, unkept to kept, and enamel */
+  --glass-dark: #3a0814;
+  --glass-rim: #6b2430;
+  --glass-deep: #6d0d1e;
+  --glass: #b2172f;
+  --glass-lit: #f0323c;
+  --glass-bright: #ff6a5c;
+  --tint: 178 23 47;
+  --on-glass: #fff4e2;
+  --sheen: 255 208 186;
+  --enamel-1: #d5223a;
+  --enamel-2: #8d1024;
+  --enamel-3: #43060f;
+  /* light */
+  --glow: 255 62 48;
+  --flame: 255 176 84;
+  /* text */
+  --ink: #f7e8d2;
+  --ink-soft: #cdb6a2;
+  --ink-dim: #b9a596;
+  --ink-faint: #a8917f;
+}
+[data-court='amethyst'] {
+  --abyss: #06050b;
+  --shade: 6 5 11;
+  --velvet: #130c24;
+  --raised: #1f1438;
+  --cloth-1: #2b1d49;
+  --cloth-2: #1f1537;
+  --cloth-3: #140d25;
+  --cloth-4: #0d0919;
+  --cloth-5: #07050e;
+  --onyx-1: #3a3057;
+  --onyx-2: #1a1430;
+  --gold-shadow: #5b4a3b;
+  --gold-dim: #8d765c;
+  --gold: #cfae84;
+  --gold-light: #f5e3c6;
+  --gild: 207 174 132;
+  --shine: 245 227 198;
+  --hair: rgb(207 174 132 / 0.26);
+  --leaf-1: #fffaf0;
+  --leaf-2: #e2c194;
+  --glass-dark: #1e0c44;
+  --glass-rim: #4a347e;
+  --glass-deep: #37127a;
+  --glass: #5d22b8;
+  --glass-lit: #a363ff;
+  --glass-bright: #c899ff;
+  --tint: 93 34 184;
+  --on-glass: #fbf6ff;
+  --sheen: 226 208 255;
+  --enamel-1: #7d43e2;
+  --enamel-2: #4b209e;
+  --enamel-3: #1f0b4a;
+  --glow: 150 84 255;
+  --flame: 255 202 146;
+  --ink: #f1ebf7;
+  --ink-soft: #c5bad8;
+  --ink-dim: #afa3c4;
+  --ink-faint: #9c90b2;
+}
+[data-court='obsidian'] {
+  --abyss: #070605;
+  --shade: 7 6 5;
+  --velvet: #151210;
+  --raised: #241f18;
+  --cloth-1: #302a21;
+  --cloth-2: #231e17;
+  --cloth-3: #171410;
+  --cloth-4: #0f0d0a;
+  --cloth-5: #080706;
+  --onyx-1: #40382c;
+  --onyx-2: #1c1814;
+  --gold-shadow: #624312;
+  --gold-dim: #94702c;
+  --gold: #dca63e;
+  --gold-light: #ffe09a;
+  --gild: 220 166 62;
+  --shine: 255 224 154;
+  --hair: rgb(220 166 62 / 0.26);
+  --leaf-1: #fff7da;
+  --leaf-2: #f3b440;
+  --glass-dark: #2c1a07;
+  --glass-rim: #6e4c1c;
+  --glass-deep: #5c3305;
+  --glass: #965208;
+  --glass-lit: #ffab2e;
+  --glass-bright: #ffcf74;
+  --tint: 150 82 8;
+  --on-glass: #fff7e6;
+  --sheen: 255 226 170;
+  --enamel-1: #a3600b;
+  --enamel-2: #6b3a06;
+  --enamel-3: #2b1502;
+  --glow: 255 158 38;
+  --flame: 255 190 92;
+  --ink: #f7ecd8;
+  --ink-soft: #cbbb9f;
+  --ink-dim: #b8a88c;
+  --ink-faint: #a39479;
+}

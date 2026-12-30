@@ -1,0 +1,70 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--abyss); -webkit-text-size-adjust: 100%; scrollbar-color: var(--gold-shadow) transparent; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 400 var(--f17) / 1.5 var(--text);
+  font-variant-numeric: lining-nums;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+h1, h2, h3 { margin: 0; font-family: var(--title); font-weight: 700; line-height: 1.12; color: var(--gold-light); text-wrap: balance; }
+/* vw caps keep titles on the page when the reader doubles the text size */
+h1 { font-size: min(var(--f36), 11.25vw); overflow-wrap: anywhere; }
+h2 { font-size: min(var(--f27), 9vw); }
+h3 { font-size: var(--f21); }
+p { margin: 0; }
+ul, ol { list-style: none; margin: 0; padding: 0; }
+img, canvas, svg { display: block; }
+button, input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: not-allowed; }
+a { color: var(--gold-light); }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { padding: 0; }
+:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 4px; }
+main:focus, main:focus-visible, [tabindex='-1']:focus-visible { outline: none; }
+/* the font shorthand resets figures to old style, which makes 13 read as I3 */
+*, *::before, *::after { font-variant-numeric: lining-nums !important; }
+.num, .num * { font-variant-numeric: lining-nums tabular-nums !important; }
+.soft { color: var(--ink-soft); }
+.small { font-size: var(--f15); line-height: 1.4; }
+.unseen {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.rise { animation: rise var(--t-reveal) var(--metal) backwards; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes rise { from { opacity: 0; translate: 0 14px; } }
+
+:root[data-motion='still'] *, :root[data-motion='still'] *::before, :root[data-motion='still'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+/* The same border again, brighter, seen only through a moving slit of light. */
+.glint {
+  position: absolute; inset: -1px; box-sizing: border-box; border: 1px solid transparent; pointer-events: none; filter: brightness(2.3) saturate(0.85);
+  -webkit-mask: linear-gradient(105deg, transparent 44%, #000 50%, transparent 56%) 125% 0 / 300% 100% no-repeat; mask: linear-gradient(105deg, transparent 44%, #000 50%, transparent 56%) 125% 0 / 300% 100% no-repeat;
+}
+
+/* Turning a page: the old leaf lifts from the spine and light spills beneath it. Going back, it falls the other way. */
+main { view-transition-name: page; }
+nav { view-transition-name: nav; }
+::view-transition-group(nav) { z-index: 2; }
+::view-transition-old(page) { animation: leaf-out 340ms ease-in both; transform-origin: 0 50%; }
+::view-transition-new(page) { animation: leaf-in var(--t-page) var(--metal) both; }
+@keyframes leaf-out { to { opacity: 0; transform: perspective(1500px) rotateY(-16deg) translateX(-3%); filter: brightness(1.7); } }
+@keyframes leaf-in { from { opacity: 0; transform: perspective(1500px) rotateY(7deg) translateX(3%); filter: brightness(1.9); } }
+::view-transition { background: radial-gradient(60% 80% at 50% 50%, var(--cloth-1), var(--cloth-5)); }
+:root[data-turn='back']::view-transition-old(page) { animation-name: back-out; transform-origin: 100% 50%; }
+:root[data-turn='back']::view-transition-new(page) { animation-name: back-in; }
+@keyframes back-out { to { opacity: 0; transform: perspective(1500px) rotateY(16deg) translateX(3%); filter: brightness(1.7); } }
+@keyframes back-in { from { opacity: 0; transform: perspective(1500px) rotateY(-7deg) translateX(-3%); filter: brightness(1.9); } }
+/* a change of court: nothing turns, the light itself changes */
+:root[data-turn='court']::view-transition-old(*), :root[data-turn='court']::view-transition-new(*) { animation-duration: 1100ms; animation-timing-function: ease-in-out; transform-origin: 50% 50%; }
+:root[data-turn='court']::view-transition-old(page) { animation-name: fade-out; }
+:root[data-turn='court']::view-transition-new(page) { animation-name: fade-in; }
+:root[data-motion='gentle']::view-transition-old(page) { animation: fade-out 160ms both; }
+:root[data-motion='gentle']::view-transition-new(page) { animation: fade-in 240ms both; }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes fade-in { from { opacity: 0; } }
